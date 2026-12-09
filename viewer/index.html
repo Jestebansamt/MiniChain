@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniChain · visor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <span class="mark">MINICHAIN</span>
+    <span class="sub">registro de la simulación</span>
+  </div>
+  <div class="controls">
+    <button id="btn-restart" title="Volver al inicio (R)">inicio</button>
+    <button id="btn-back" title="Evento anterior (←)">‹ paso</button>
+    <button id="btn-play" class="primary" title="Reproducir / pausar (espacio)">reproducir</button>
+    <button id="btn-step" title="Evento siguiente (→)">paso ›</button>
+    <span class="sep"></span>
+    <span class="label">velocidad</span>
+    <button data-speed="0.5">0.5×</button>
+    <button data-speed="1" class="on">1×</button>
+    <button data-speed="2">2×</button>
+    <button data-speed="4">4×</button>
+  </div>
+  <div class="progress">
+    <input type="range" id="scrub" min="0" max="0" value="0" aria-label="posición en el registro">
+    <span id="counter">0 / 0</span>
+  </div>
+</header>
+
+<main class="sheet">
+  <div class="col left">
+    <section class="panel scene">
+      <div class="tag">fig. 1 · <b id="scene-title">esperando</b></div>
+      <div id="scene-body" class="scene-body"></div>
+    </section>
+    <section class="panel network" id="network">
+      <div class="tag">fig. 2 · simulación de red · cada nodo con su propia cadena</div>
+      <div id="lanes"></div>
+      <div id="packets"></div>
+    </section>
+  </div>
+  <div class="col right">
+    <section class="panel log">
+      <div class="tag">registro de eventos</div>
+      <ol id="log"></ol>
+    </section>
+    <section class="panel balances">
+      <div class="tag">saldos según <b id="bal-node">—</b></div>
+      <table id="balances"></table>
+      <p class="hint">clic en un nodo para ver su versión</p>
+    </section>
+  </div>
+</main>
+
+<footer class="caption">
+  <span id="caption-seq">—</span>
+  <span id="caption">Pulsa <b>reproducir</b> o la barra espaciadora.</span>
+</footer>
+
+<div id="empty" class="empty" hidden>
+  <div class="drop" id="drop">
+    <div class="tag">sin datos</div>
+    <h1>No hay eventos cargados</h1>
+    <p>Ejecuta la demo desde la raíz del proyecto y vuelve a abrir esta página:</p>
+    <pre>.\build\minichain.exe</pre>
+    <p>Eso genera <code>events.jsonl</code> y <code>viewer/events.js</code>.
+       También puedes arrastrar aquí un <code>events.jsonl</code> o elegirlo:</p>
+    <input type="file" id="file" accept=".jsonl,.json,.txt">
+  </div>
+</div>
+
+<script src="events.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
